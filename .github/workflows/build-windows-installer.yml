@@ -21,6 +21,47 @@ jobs:
         with:
           dotnet-version: 8.0.x
 
+      - name: Create IP calculator application icon
+        shell: pwsh
+        run: |
+          Add-Type -AssemblyName System.Drawing
+          $bmp = New-Object System.Drawing.Bitmap 256, 256
+          $g = [System.Drawing.Graphics]::FromImage($bmp)
+          $g.SmoothingMode = [System.Drawing.Drawing2D.SmoothingMode]::AntiAlias
+          function Fill-RoundedRectangle($graphics, $brush, $x, $y, $width, $height, $radius) {
+            $path = New-Object System.Drawing.Drawing2D.GraphicsPath
+            $d = $radius * 2
+            $path.AddArc($x, $y, $d, $d, 180, 90)
+            $path.AddArc($x + $width - $d, $y, $d, $d, 270, 90)
+            $path.AddArc($x + $width - $d, $y + $height - $d, $d, $d, 0, 90)
+            $path.AddArc($x, $y + $height - $d, $d, $d, 90, 90)
+            $path.CloseFigure()
+            $graphics.FillPath($brush, $path)
+            $path.Dispose()
+          }
+          $g.Clear([System.Drawing.Color]::Transparent)
+          $green = [System.Drawing.ColorTranslator]::FromHtml("#55D995")
+          $dark = [System.Drawing.ColorTranslator]::FromHtml("#102017")
+          $mint = [System.Drawing.ColorTranslator]::FromHtml("#A9F0C8")
+          $bg = New-Object System.Drawing.SolidBrush($green)
+          $panel = New-Object System.Drawing.SolidBrush($dark)
+          $light = New-Object System.Drawing.SolidBrush($mint)
+          $g | Out-Null
+          Fill-RoundedRectangle $g $bg 8 8 240 240 34
+          Fill-RoundedRectangle $g $panel 56 34 144 188 18
+          $g.FillRectangle($light, 76, 56, 104, 32)
+          foreach ($pt in @(@(82,112),@(126,112),@(170,112),@(82,158),@(126,158),@(170,158))) {
+            $g.FillEllipse($bg, [int]$pt[0], [int]$pt[1], 22, 22)
+          }
+          $hicon = $bmp.GetHicon()
+          $icon = [System.Drawing.Icon]::FromHandle($hicon)
+          $stream = [System.IO.File]::Create("WindowsIPCalculator/app.ico")
+          $icon.Save($stream)
+          $stream.Close()
+          $icon.Dispose()
+          $bmp.Dispose()
+          $g.Dispose()
+          
       - name: Publish self-contained Windows app
         run: dotnet publish WindowsIPCalculator/WindowsIPCalculator.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o publish
 
