@@ -132,7 +132,7 @@
                 Background="{DynamicResource DropdownBg}" Foreground="{DynamicResource MainText}" RowBackground="{DynamicResource DropdownBg}"
                 AlternatingRowBackground="{DynamicResource GridAltRowBg}" BorderThickness="0"
                 HorizontalGridLinesBrush="{DynamicResource GridLine}" VerticalGridLinesBrush="{DynamicResource GridLine}"
-                ColumnHeaderHeight="34" RowHeight="32" MinHeight="80" ScrollViewer.VerticalScrollBarVisibility="Disabled" ScrollViewer.HorizontalScrollBarVisibility="Disabled" CanContentScroll="False">
+                ColumnHeaderHeight="34" RowHeight="32" MinHeight="80" ScrollViewer.VerticalScrollBarVisibility="Disabled" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
        <DataGrid.ColumnHeaderStyle>
         <Style TargetType="DataGridColumnHeader">
          <Setter Property="Background" Value="{DynamicResource DropdownSelected}"/>
