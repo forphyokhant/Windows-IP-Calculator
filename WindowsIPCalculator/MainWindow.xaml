@@ -21,7 +21,29 @@
     </StackPanel>
     <StackPanel Grid.Column="1" Margin="0,0,14,0">
      <TextBlock Text="QUICK PREFIX" Foreground="{StaticResource MutedText}" FontSize="11" FontWeight="Bold" Margin="0,0,0,7"/>
-     <ComboBox x:Name="PrefixBox" Height="42" FontSize="15" Background="{StaticResource FieldBg}" Foreground="#EDF7F0"/>
+     <ComboBox x:Name="PrefixBox" Height="42" FontSize="15"
+              Background="#263B30" Foreground="#FFFFFF"
+              BorderBrush="#55D995" BorderThickness="1"
+              Padding="10,6" VerticalContentAlignment="Center">
+      <ComboBox.ItemContainerStyle>
+       <Style TargetType="ComboBoxItem">
+        <Setter Property="Foreground" Value="#FFFFFF"/>
+        <Setter Property="Background" Value="#19251F"/>
+        <Setter Property="Padding" Value="10,7"/>
+        <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+        <Style.Triggers>
+         <Trigger Property="IsHighlighted" Value="True">
+          <Setter Property="Background" Value="#355844"/>
+          <Setter Property="Foreground" Value="#FFFFFF"/>
+         </Trigger>
+         <Trigger Property="IsSelected" Value="True">
+          <Setter Property="Background" Value="#263B30"/>
+          <Setter Property="Foreground" Value="#55D995"/>
+         </Trigger>
+        </Style.Triggers>
+       </Style>
+      </ComboBox.ItemContainerStyle>
+     </ComboBox>
     </StackPanel>
     <Button Grid.Column="2" Content="Calculate  →" Background="{StaticResource Accent}" Foreground="#102017" VerticalAlignment="Bottom" Click="Calculate_Click"/>
    </Grid>
