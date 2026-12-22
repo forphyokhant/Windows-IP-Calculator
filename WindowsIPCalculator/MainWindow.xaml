@@ -22,10 +22,11 @@
     <StackPanel Grid.Column="1" Margin="0,0,14,0">
      <TextBlock Text="QUICK PREFIX" Foreground="{StaticResource MutedText}" FontSize="11" FontWeight="Bold" Margin="0,0,0,7"/>
      <ComboBox x:Name="PrefixBox" Height="42" FontSize="15"
-              Background="#263B30" Foreground="#FFFFFF"
+              Background="#19251F" Foreground="#FFFFFF"
               BorderBrush="#55D995" BorderThickness="1"
-              Padding="10,6" VerticalContentAlignment="Center">
-      <ComboBox.ItemContainerStyle>
+              Padding="10,6" VerticalContentAlignment="Center"
+              ScrollViewer.VerticalScrollBarVisibility="Auto">
+      <ComboBox.Resources>
        <Style TargetType="ComboBoxItem">
         <Setter Property="Foreground" Value="#FFFFFF"/>
         <Setter Property="Background" Value="#19251F"/>
@@ -42,7 +43,51 @@
          </Trigger>
         </Style.Triggers>
        </Style>
-      </ComboBox.ItemContainerStyle>
+      </ComboBox.Resources>
+      <ComboBox.Template>
+       <ControlTemplate TargetType="ComboBox">
+        <Grid>
+         <Border x:Name="ComboBorder" Background="#19251F" BorderBrush="#55D995"
+                 BorderThickness="1" CornerRadius="6"/>
+         <Grid>
+          <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="30"/></Grid.ColumnDefinitions>
+          <ContentPresenter Grid.Column="0" Margin="10,0,4,0"
+             VerticalAlignment="Center" HorizontalAlignment="Left"
+             Content="{TemplateBinding SelectionBoxItem}"
+             ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}"
+             ContentStringFormat="{TemplateBinding SelectionBoxItemStringFormat}"
+             TextElement.Foreground="#FFFFFF"/>
+          <Path Grid.Column="1" Data="M 0 0 L 5 5 L 10 0"
+                Stroke="#55D995" StrokeThickness="1.8"
+                HorizontalAlignment="Center" VerticalAlignment="Center"/>
+         </Grid>
+         <ToggleButton IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}"
+                       Background="Transparent" BorderThickness="0" Focusable="False"
+                       Grid.ColumnSpan="2" Opacity="0"/>
+         <Popup Name="Popup" Placement="Bottom" IsOpen="{TemplateBinding IsDropDownOpen}"
+                AllowsTransparency="True" Focusable="False" PopupAnimation="Fade">
+          <Border Background="#19251F" BorderBrush="#55D995" BorderThickness="1"
+                  CornerRadius="6" MinWidth="{TemplateBinding ActualWidth}"
+                  MaxHeight="280">
+           <ScrollViewer CanContentScroll="True">
+            <ItemsPresenter KeyboardNavigation.DirectionalNavigation="Contained"/>
+           </ScrollViewer>
+          </Border>
+         </Popup>
+        </Grid>
+        <ControlTemplate.Triggers>
+         <Trigger Property="IsMouseOver" Value="True">
+          <Setter TargetName="ComboBorder" Property="BorderBrush" Value="#7BE7AE"/>
+         </Trigger>
+         <Trigger Property="IsKeyboardFocusWithin" Value="True">
+          <Setter TargetName="ComboBorder" Property="BorderBrush" Value="#7BE7AE"/>
+         </Trigger>
+         <Trigger Property="IsEnabled" Value="False">
+          <Setter TargetName="ComboBorder" Property="Opacity" Value="0.5"/>
+         </Trigger>
+        </ControlTemplate.Triggers>
+       </ControlTemplate>
+      </ComboBox.Template>
      </ComboBox>
     </StackPanel>
     <Button Grid.Column="2" Content="Calculate  →" Background="{StaticResource Accent}" Foreground="#102017" VerticalAlignment="Bottom" Click="Calculate_Click"/>
@@ -61,7 +106,7 @@
     </UniformGrid>
     <Border Background="{StaticResource PanelBg}" CornerRadius="12" Padding="18">
      <StackPanel>
-      <DockPanel><TextBlock Text="SUBNET DETAILS" FontSize="14" FontWeight="Bold" Foreground="{StaticResource Accent}"/><Button DockPanel.Dock="Right" Content="Copy all results" Click="Copy_Click" Padding="12,7"/></DockPanel>
+      <DockPanel LastChildFill="False"><TextBlock Text="SUBNET DETAILS" FontSize="14" FontWeight="Bold" Foreground="{StaticResource Accent}" VerticalAlignment="Center"/><Button DockPanel.Dock="Right" Content="Copy" ToolTip="Copy all results to clipboard" Click="Copy_Click" Padding="9,6" MinWidth="64" Margin="0"/></DockPanel>
       <Grid Margin="0,13,0,0">
        <Grid.ColumnDefinitions><ColumnDefinition Width="180"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
        <Grid.RowDefinitions><RowDefinition Height="32"/><RowDefinition Height="32"/><RowDefinition Height="32"/><RowDefinition Height="32"/><RowDefinition Height="32"/><RowDefinition Height="32"/></Grid.RowDefinitions>
