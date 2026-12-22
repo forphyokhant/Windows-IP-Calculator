@@ -9,6 +9,7 @@ public partial class MainWindow : Window
 {
     private string _copyText = "";
     private bool _updatingPrefix = false;
+    private bool _isDarkTheme = true;
     private sealed record SubnetRow(string Network, string FirstHost, string LastHost, string Broadcast);
     public MainWindow()
     {
@@ -108,6 +109,34 @@ public partial class MainWindow : Window
         string ipPart = slash >= 0 ? address.Substring(0, slash) : address;
         AddressBox.Text = ipPart + "/" + PrefixBox.SelectedIndex;
         Calculate();
+    }
+
+
+    private void Theme_Click(object sender, RoutedEventArgs e)
+    {
+        _isDarkTheme = !_isDarkTheme;
+        var resources = Application.Current.Resources;
+        void Set(string key, string color) => resources[key] = new System.Windows.Media.SolidColorBrush(
+            (System.Windows.Media.Color)System.Windows.Media.ColorConverter.ConvertFromString(color));
+
+        if (_isDarkTheme)
+        {
+            Set("WindowBg", "#101815"); Set("PanelBg", "#19251F"); Set("FieldBg", "#111C17");
+            Set("Accent", "#55D995"); Set("MainText", "#EDF7F0"); Set("MutedText", "#9BB0A2");
+            Set("BorderColor", "#34483C"); Set("DropdownBg", "#19251F"); Set("DropdownHover", "#355844");
+            Set("DropdownSelected", "#263B30"); Set("GridRowBg", "#19251F"); Set("GridAltRowBg", "#223329");
+            Set("GridHeaderBg", "#263B30"); Set("GridLine", "#355844");
+            ((System.Windows.Controls.Button)sender).Content = "☀ Light mode";
+        }
+        else
+        {
+            Set("WindowBg", "#F3F6F4"); Set("PanelBg", "#FFFFFF"); Set("FieldBg", "#F7FAF8");
+            Set("Accent", "#167A4A"); Set("MainText", "#17231C"); Set("MutedText", "#64756A");
+            Set("BorderColor", "#C8D5CC"); Set("DropdownBg", "#FFFFFF"); Set("DropdownHover", "#E3F2E8");
+            Set("DropdownSelected", "#D3EBDD"); Set("GridRowBg", "#FFFFFF"); Set("GridAltRowBg", "#F1F7F3");
+            Set("GridHeaderBg", "#E3F2E8"); Set("GridLine", "#D1DED5");
+            ((System.Windows.Controls.Button)sender).Content = "☾ Dark mode";
+        }
     }
 
     private void Reset_Click(object sender, RoutedEventArgs e)
