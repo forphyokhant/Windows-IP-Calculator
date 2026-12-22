@@ -8,6 +8,7 @@ namespace WindowsIPCalculator;
 public partial class MainWindow : Window
 {
     private string _copyText = "";
+    private sealed record SubnetRow(string Network, string FirstHost, string LastHost, string Broadcast);
     public MainWindow()
     {
         InitializeComponent();
@@ -66,6 +67,26 @@ public partial class MainWindow : Window
             TypeValue.Text = ipType;
             TotalValue.Text = total.ToString("N0");
             InputValue.Text = parsed.ToString();
+
+            // Show the next 10 network blocks that use the same prefix.
+            var nextNetworks = new List<SubnetRow>();
+            ulong nextNetwork = (ulong)network + total;
+            const ulong addressSpace = 1UL << 32;
+            for (int i = 0; i < 10 && nextNetwork < addressSpace; i++)
+            {
+                uint rowNetwork = (uint)nextNetwork;
+                uint rowBroadcast = (uint)(nextNetwork + total - 1);
+                string rowFirst = prefix >= 31 ? ToIp(rowNetwork) : ToIp(rowNetwork + 1);
+                string rowLast = prefix >= 31 ? ToIp(rowBroadcast) : ToIp(rowBroadcast - 1);
+                nextNetworks.Add(new SubnetRow(
+                    $"{ToIp(rowNetwork)}/{prefix}",
+                    rowFirst,
+                    rowLast,
+                    ToIp(rowBroadcast)));
+                nextNetwork += total;
+            }
+            NetworkTable.ItemsSource = nextNetworks;
+
             StatusText.Text = $"Calculation complete  •  {prefix}/32 prefix bits  •  {total:N0} total addresses";
             _copyText = $"IP Calculator Results\nInput IP: {parsed}/{prefix}\nNetwork: {ToIp(network)}\nBroadcast: {ToIp(broadcast)}\nSubnet Mask: {MaskText(mask)}\nWildcard Mask: {wildcard}\nFirst Usable: {first}\nLast Usable: {last}\nTotal Addresses: {total:N0}\nUsable Hosts: {usable:N0}\nIP Class: {ipClass}\nIP Type: {ipType}";
         }
