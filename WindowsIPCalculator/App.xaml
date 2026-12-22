@@ -3,20 +3,38 @@
  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
  StartupUri="MainWindow.xaml">
  <Application.Resources>
+  <DrawingImage x:Key="AppIcon">
+   <DrawingImage.Drawing>
+    <DrawingGroup>
+     <GeometryDrawing Brush="#55D995" Geometry="M4,1 L28,1 Q31,1 31,4 L31,28 Q31,31 28,31 L4,31 Q1,31 1,28 L1,4 Q1,1 4,1 Z"/>
+     <GeometryDrawing Brush="#102017" Geometry="M8,5 L24,5 Q26,5 26,7 L26,25 Q26,27 24,27 L8,27 Q6,27 6,25 L6,7 Q6,5 8,5 Z"/>
+     <GeometryDrawing Brush="#A9F0C8" Geometry="M9,8 L23,8 L23,12 L9,12 Z"/>
+     <GeometryDrawing Brush="#55D995" Geometry="M9,15 L12,15 L12,18 L9,18 Z M15,15 L18,15 L18,18 L15,18 Z M21,15 L23,15 L23,18 L21,18 Z M9,21 L12,21 L12,24 L9,24 Z M15,21 L18,21 L18,24 L15,24 Z M21,21 L23,21 L23,24 L21,24 Z"/>
+    </DrawingGroup>
+   </DrawingImage.Drawing>
+  </DrawingImage>
   <SolidColorBrush x:Key="WindowBg" Color="#101815"/>
   <SolidColorBrush x:Key="PanelBg" Color="#19251F"/>
   <SolidColorBrush x:Key="FieldBg" Color="#111C17"/>
   <SolidColorBrush x:Key="Accent" Color="#55D995"/>
   <SolidColorBrush x:Key="MainText" Color="#EDF7F0"/>
   <SolidColorBrush x:Key="MutedText" Color="#9BB0A2"/>
-  <Style TargetType="TextBlock"><Setter Property="Foreground" Value="{StaticResource MainText}"/></Style>
+  <SolidColorBrush x:Key="BorderColor" Color="#34483C"/>
+  <SolidColorBrush x:Key="DropdownBg" Color="#19251F"/>
+  <SolidColorBrush x:Key="DropdownHover" Color="#355844"/>
+  <SolidColorBrush x:Key="DropdownSelected" Color="#263B30"/>
+  <SolidColorBrush x:Key="GridRowBg" Color="#19251F"/>
+  <SolidColorBrush x:Key="GridAltRowBg" Color="#223329"/>
+  <SolidColorBrush x:Key="GridHeaderBg" Color="#263B30"/>
+  <SolidColorBrush x:Key="GridLine" Color="#355844"/>
+  <Style TargetType="TextBlock"><Setter Property="Foreground" Value="{DynamicResource MainText}"/></Style>
   <Style TargetType="TextBox">
-   <Setter Property="Background" Value="{StaticResource FieldBg}"/><Setter Property="Foreground" Value="{StaticResource MainText}"/>
-   <Setter Property="BorderBrush" Value="#34483C"/><Setter Property="Padding" Value="12,10"/><Setter Property="FontSize" Value="15"/>
-   <Setter Property="CaretBrush" Value="{StaticResource Accent}"/>
+   <Setter Property="Background" Value="{DynamicResource FieldBg}"/><Setter Property="Foreground" Value="{DynamicResource MainText}"/>
+   <Setter Property="BorderBrush" Value="{DynamicResource BorderColor}"/><Setter Property="Padding" Value="12,10"/><Setter Property="FontSize" Value="15"/>
+   <Setter Property="CaretBrush" Value="{DynamicResource Accent}"/>
   </Style>
   <Style TargetType="Button">
-   <Setter Property="Background" Value="#263B30"/><Setter Property="Foreground" Value="{StaticResource MainText}"/>
+   <Setter Property="Background" Value="{DynamicResource DropdownSelected}"/><Setter Property="Foreground" Value="{DynamicResource MainText}"/>
    <Setter Property="BorderThickness" Value="0"/><Setter Property="Padding" Value="16,10"/><Setter Property="FontWeight" Value="SemiBold"/>
    <Setter Property="Cursor" Value="Hand"/><Setter Property="Margin" Value="0,0,8,0"/>
   </Style>
