@@ -10,7 +10,7 @@
     <TextBlock Text="IP CALCULATOR" FontSize="27" FontWeight="Bold" Foreground="{StaticResource Accent}" FontFamily="Consolas"/>
     <TextBlock Text="IPv4 subnet calculator  •  Network planning toolkit" Foreground="{StaticResource MutedText}" Margin="1,5,0,0"/>
    </StackPanel>
-   <Button DockPanel.Dock="Right" Content="Reset" Click="Reset_Click" VerticalAlignment="Center"/>
+   <Button DockPanel.Dock="Right" Content="Reset" Click="Reset_Click" VerticalAlignment="Center" MinWidth="64" Padding="9,6" Margin="0" ToolTip="Reset calculator"/>
   </DockPanel>
   <Border Grid.Row="1" Background="{StaticResource PanelBg}" CornerRadius="14" Padding="18" Margin="0,0,0,18">
    <Grid>
@@ -117,6 +117,36 @@
        <TextBlock Grid.Row="4" Text="Total Addresses" Foreground="{StaticResource MutedText}"/><TextBlock x:Name="TotalValue" Grid.Row="4" Grid.Column="1" Text="—"/>
        <TextBlock Grid.Row="5" Text="Input IP" Foreground="{StaticResource MutedText}"/><TextBlock x:Name="InputValue" Grid.Row="5" Grid.Column="1" Text="—"/>
       </Grid>
+     </StackPanel>
+    </Border>
+    <Border Background="{StaticResource PanelBg}" CornerRadius="12" Padding="18" Margin="0,16,0,0">
+     <StackPanel>
+      <TextBlock Text="NEXT NETWORKS" FontSize="14" FontWeight="Bold" Foreground="{StaticResource Accent}"/>
+      <TextBlock Text="Following network blocks using the same CIDR prefix" Foreground="{StaticResource MutedText}" FontSize="11" Margin="0,5,0,12"/>
+      <DataGrid x:Name="NetworkTable" AutoGenerateColumns="False" IsReadOnly="True"
+                CanUserAddRows="False" CanUserDeleteRows="False" CanUserResizeRows="False"
+                HeadersVisibility="Column" GridLinesVisibility="Horizontal"
+                Background="#19251F" Foreground="#FFFFFF" RowBackground="#19251F"
+                AlternatingRowBackground="#223329" BorderThickness="0"
+                HorizontalGridLinesBrush="#355844" VerticalGridLinesBrush="#355844"
+                ColumnHeaderHeight="34" RowHeight="32" MinHeight="80" MaxHeight="330">
+       <DataGrid.ColumnHeaderStyle>
+        <Style TargetType="DataGridColumnHeader">
+         <Setter Property="Background" Value="#263B30"/>
+         <Setter Property="Foreground" Value="#55D995"/>
+         <Setter Property="FontWeight" Value="Bold"/>
+         <Setter Property="Padding" Value="8,5"/>
+         <Setter Property="BorderThickness" Value="0,0,0,1"/>
+         <Setter Property="BorderBrush" Value="#355844"/>
+        </Style>
+       </DataGrid.ColumnHeaderStyle>
+       <DataGrid.Columns>
+        <DataGridTextColumn Header="Network / CIDR" Binding="{Binding Network}" Width="*"/>
+        <DataGridTextColumn Header="First Host" Binding="{Binding FirstHost}" Width="*"/>
+        <DataGridTextColumn Header="Last Host" Binding="{Binding LastHost}" Width="*"/>
+        <DataGridTextColumn Header="Broadcast" Binding="{Binding Broadcast}" Width="*"/>
+       </DataGrid.Columns>
+      </DataGrid>
      </StackPanel>
     </Border>
    </StackPanel>
