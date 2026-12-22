@@ -8,6 +8,7 @@ namespace WindowsIPCalculator;
 public partial class MainWindow : Window
 {
     private string _copyText = "";
+    private bool _updatingPrefix = false;
     private sealed record SubnetRow(string Network, string FirstHost, string LastHost, string Broadcast);
     public MainWindow()
     {
@@ -37,7 +38,9 @@ public partial class MainWindow : Window
                 ? (int.TryParse(parts[1], out var p) ? p : -1)
                 : PrefixBox.SelectedIndex;
             if (parts.Length > 2 || prefix < 0 || prefix > 32) throw new FormatException("CIDR prefix must be between /0 and /32.");
+            _updatingPrefix = true;
             PrefixBox.SelectedIndex = prefix;
+            _updatingPrefix = false;
 
             uint ip = ToUInt(parsed);
             uint mask = prefix == 0 ? 0u : uint.MaxValue << (32 - prefix);
@@ -99,8 +102,12 @@ public partial class MainWindow : Window
 
     private void PrefixBox_SelectionChanged(object sender, System.Windows.Controls.SelectionChangedEventArgs e)
     {
-        if (IsLoaded && PrefixBox.SelectedIndex >= 0 && !AddressBox.Text.Contains('/'))
-            Calculate();
+        if (!IsLoaded || _updatingPrefix || PrefixBox.SelectedIndex < 0) return;
+        string address = AddressBox.Text.Trim();
+        int slash = address.IndexOf('/');
+        string ipPart = slash >= 0 ? address.Substring(0, slash) : address;
+        AddressBox.Text = ipPart + "/" + PrefixBox.SelectedIndex;
+        Calculate();
     }
 
     private void Reset_Click(object sender, RoutedEventArgs e)
