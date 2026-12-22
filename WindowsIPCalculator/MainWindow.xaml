@@ -5,12 +5,12 @@
  WindowStartupLocation="CenterScreen" Background="{StaticResource WindowBg}">
  <Grid Margin="28">
   <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
-  <DockPanel Grid.Row="0" Margin="0,0,0,22">
+  <DockPanel Grid.Row="0" Margin="0,0,0,22" LastChildFill="False">
    <StackPanel>
     <TextBlock Text="IP CALCULATOR" FontSize="27" FontWeight="Bold" Foreground="{StaticResource Accent}" FontFamily="Consolas"/>
     <TextBlock Text="IPv4 subnet calculator  •  Network planning toolkit" Foreground="{StaticResource MutedText}" Margin="1,5,0,0"/>
    </StackPanel>
-   <Button DockPanel.Dock="Right" Content="Reset" Click="Reset_Click" VerticalAlignment="Center" MinWidth="64" Padding="9,6" Margin="0" ToolTip="Reset calculator"/>
+   <Button DockPanel.Dock="Right" Content="Reset" Click="Reset_Click" VerticalAlignment="Center" Width="Auto" MinWidth="0" Padding="8,4" Margin="0" HorizontalAlignment="Right" ToolTip="Reset calculator"/>
   </DockPanel>
   <Border Grid.Row="1" Background="{StaticResource PanelBg}" CornerRadius="14" Padding="18" Margin="0,0,0,18">
    <Grid>
@@ -21,7 +21,7 @@
     </StackPanel>
     <StackPanel Grid.Column="1" Margin="0,0,14,0">
      <TextBlock Text="QUICK PREFIX" Foreground="{StaticResource MutedText}" FontSize="11" FontWeight="Bold" Margin="0,0,0,7"/>
-     <ComboBox x:Name="PrefixBox" Height="42" FontSize="15"
+     <ComboBox x:Name="PrefixBox" Height="42" FontSize="15" SelectionChanged="PrefixBox_SelectionChanged"
               Background="#19251F" Foreground="#FFFFFF"
               BorderBrush="#55D995" BorderThickness="1"
               Padding="10,6" VerticalContentAlignment="Center"
