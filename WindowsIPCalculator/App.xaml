@@ -3,7 +3,6 @@
  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
  StartupUri="MainWindow.xaml">
  <Application.Resources>
-  <BitmapImage x:Key="AppIcon" UriSource="pack://application:,,,/app.ico"/>
   <SolidColorBrush x:Key="WindowBg" Color="#101815"/>
   <SolidColorBrush x:Key="PanelBg" Color="#19251F"/>
   <SolidColorBrush x:Key="FieldBg" Color="#111C17"/>
