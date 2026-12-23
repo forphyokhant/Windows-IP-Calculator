@@ -50,7 +50,7 @@
       <ComboBox.Template>
        <ControlTemplate TargetType="ComboBox">
         <Grid SnapsToDevicePixels="True">
-         <Border x:Name="ComboBorder" Background="{DynamicResource DropdownBg}" BorderBrush="{DynamicResource Accent}" BorderThickness="2" CornerRadius="6"/>
+         <Border Background="{DynamicResource DropdownBg}" CornerRadius="6"/>
          <Grid Margin="2">
           <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="30"/></Grid.ColumnDefinitions>
           <ContentPresenter Grid.Column="0" Margin="9,0,4,0" VerticalAlignment="Center" HorizontalAlignment="Left" Content="{TemplateBinding SelectionBoxItem}" ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}" ContentStringFormat="{TemplateBinding SelectionBoxItemStringFormat}" TextElement.Foreground="{DynamicResource MainText}"/>
@@ -58,6 +58,8 @@
            <Path Data="M 0 0 L 5 5 L 10 0" Stroke="{DynamicResource Accent}" StrokeThickness="1.8" HorizontalAlignment="Center" VerticalAlignment="Center"/>
           </ToggleButton>
          </Grid>
+         <Border x:Name="ComboBorder" BorderBrush="{DynamicResource Accent}" BorderThickness="2"
+                 CornerRadius="6" Background="Transparent" IsHitTestVisible="False" SnapsToDevicePixels="True"/>
          <Popup Name="Popup" Placement="Bottom" IsOpen="{TemplateBinding IsDropDownOpen}" AllowsTransparency="True" Focusable="False" PopupAnimation="Fade">
           <Border Background="{DynamicResource DropdownBg}" BorderBrush="{DynamicResource Accent}" BorderThickness="2" CornerRadius="6" MinWidth="{TemplateBinding ActualWidth}" MaxHeight="280">
            <ScrollViewer CanContentScroll="True"><ItemsPresenter KeyboardNavigation.DirectionalNavigation="Contained"/></ScrollViewer>
