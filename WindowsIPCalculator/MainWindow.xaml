@@ -1,14 +1,14 @@
 <Window x:Class="WindowsIPCalculator.MainWindow"
  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
- Title="Windows IP Calculator" Height="760" Width="1080" MinHeight="650" MinWidth="900"
+ Title="IPv4 Subnet Calculator Network Toolkit" Height="760" Width="1080" MinHeight="650" MinWidth="900"
  Icon="{StaticResource AppIcon}" WindowStartupLocation="CenterScreen" Background="{DynamicResource WindowBg}">
  <Grid Margin="28">
   <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
   <DockPanel Grid.Row="0" Margin="0,0,0,22" LastChildFill="False">
    <StackPanel>
     <TextBlock Text="IP CALCULATOR" FontSize="27" FontWeight="Bold" Foreground="{DynamicResource Accent}" FontFamily="Consolas"/>
-    <TextBlock Text="IPv4 subnet calculator  •  Network planning toolkit" Foreground="{DynamicResource MutedText}" Margin="1,5,0,0"/>
+    <TextBlock Text="IPv4 Subnet Calculator Network Toolkit" Foreground="{DynamicResource MutedText}" Margin="1,5,0,0"/>
    </StackPanel>
    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
     <Button Content="☀ Light mode" Click="Theme_Click" Padding="10,7" Margin="0,0,8,0" ToolTip="Switch between light and dark mode"/>
@@ -96,7 +96,7 @@
     <Button Grid.Column="2" Content="Calculate  →" Background="{DynamicResource Accent}" Foreground="#102017" VerticalAlignment="Bottom" Click="Calculate_Click"/>
    </Grid>
   </Border>
-  <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto">
+  <ScrollViewer x:Name="MainScrollViewer" Grid.Row="2" VerticalScrollBarVisibility="Visible" HorizontalScrollBarVisibility="Disabled" PanningMode="VerticalOnly" PreviewMouseWheel="MainScrollViewer_PreviewMouseWheel">
    <StackPanel>
     <TextBlock x:Name="StatusText" Text="Enter an IPv4 address and prefix, then select Calculate." Foreground="{DynamicResource MutedText}" Margin="2,0,0,12"/>
     <UniformGrid Columns="3" Rows="2" Margin="0,0,0,16">
@@ -154,6 +154,6 @@
     </Border>
    </StackPanel>
   </ScrollViewer>
-  <TextBlock Grid.Row="3" Text="Windows IP Calculator  •  Offline IPv4 calculations" Foreground="{DynamicResource MutedText}" Margin="2,14,0,0"/>
+  <TextBlock Grid.Row="3" Text="© 2026 Forphyokhant. All rights reserved.  •  IPv4 Subnet Calculator Network Toolkit" Foreground="{DynamicResource MutedText}" Margin="2,14,0,0"/>
  </Grid>
 </Window>
