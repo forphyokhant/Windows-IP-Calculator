@@ -14,7 +14,11 @@ public partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent();
-        for (int i = 0; i <= 32; i++) PrefixBox.Items.Add($"/{i}");
+        for (int i = 0; i <= 32; i++)
+        {
+            uint prefixMask = i == 0 ? 0u : uint.MaxValue << (32 - i);
+            PrefixBox.Items.Add($"{ToIp(prefixMask)} /{i}");
+        }
         PrefixBox.SelectedIndex = 24;
         Calculate();
     }
@@ -99,6 +103,12 @@ public partial class MainWindow : Window
             StatusText.Text = ex.Message;
             MessageBox.Show(ex.Message, "Invalid IP address", MessageBoxButton.OK, MessageBoxImage.Warning);
         }
+    }
+
+    private void MainScrollViewer_PreviewMouseWheel(object sender, MouseWheelEventArgs e)
+    {
+        MainScrollViewer.ScrollToVerticalOffset(MainScrollViewer.VerticalOffset - e.Delta);
+        e.Handled = true;
     }
 
     private void PrefixBox_SelectionChanged(object sender, System.Windows.Controls.SelectionChangedEventArgs e)
