@@ -6,7 +6,6 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <AssemblyName>Windows IP Calculator</AssemblyName>
-    <ApplicationIcon>app.ico</ApplicationIcon>
     <RootNamespace>WindowsIPCalculator</RootNamespace>
     <Version>1.0.0</Version>
     <ApplicationManifest>app.manifest</ApplicationManifest>
